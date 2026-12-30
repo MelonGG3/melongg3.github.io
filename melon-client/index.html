@@ -137,17 +137,17 @@ footer{padding:0 var(--pad) 110px;font-size:15.5px;color:var(--light)}
 <div class="screen-side"><div class="screen" id="screen" role="tabpanel" aria-describedby="about"></div><p id="about" aria-live="polite"></p></div></div></section>
 
 <section id="install"><h2>Playing in four steps</h2>
-<ol><li><h3>Get the file</h3><p>Join the <a href="https://discord.gg/cSQzx3cQ5h">Discord</a> and download the newest Melon <code>.jar</code>.</p></li>
+<ol><li><h3>Get the file</h3><p>Join the <a href="https://discord.gg/cSQzx3cQ5h">Discord</a> and download Melon 2.2, the <code>.jar</code> file.</p></li>
 <li><h3>Get Fabric</h3><p>Make a Fabric 1.21.11 profile and add Fabric API. The Modrinth app does both.</p></li>
 <li><h3>Drop it in</h3><p>Put the <code>.jar</code> in your <code>mods</code> folder. Delete the old Melon first.</p></li>
 <li><h3>Press Right Shift</h3><p>That opens the menu. Left-click turns a module on, right-click opens its settings.</p></li></ol></section>
 
 <section class="ask" id="questions"><h2>Good to know</h2><div>
 <details open><summary>Can I get banned?</summary><div><p>Yes. Many servers don't allow clients like this, and anti-cheats or staff can ban you. Use it where it's allowed, or on an account you can afford to lose.</p></div></details>
-<details><summary>Is the file safe?</summary><div><p>Version 2.1.0 was checked by <a href="https://www.virustotal.com/gui/file/b4f76bf39bd25d588d9039afed6cdbc7306f9464b3e7e5d54f2192f81db1f605">66 scanners on VirusTotal</a> on December 28, and none of them flagged it. The scan of 2.2.0 isn't here yet.</p>
-<p>Only download Melon from our Discord. Your 2.2.0 file should have this SHA-256 fingerprint:</p><p><code id="hash">9a5501c7b7ea7801e26ce4a2e8ced0bbbf7853c88720516e1248ef6f721c0b75</code></p><button class="copy" id="copy" type="button">Copy fingerprint</button></div></details>
+<details><summary>Is the file safe?</summary><div><p>The version before 2.2 was checked by <a href="https://www.virustotal.com/gui/file/b4f76bf39bd25d588d9039afed6cdbc7306f9464b3e7e5d54f2192f81db1f605">66 scanners on VirusTotal</a> on December 28, and none of them flagged it. The scan of 2.2 isn't here yet.</p>
+<p>Only download Melon from our Discord. Your 2.2 file should have one of these two SHA-256 fingerprints:</p><p><code id="hash">9a5501c7b7ea7801e26ce4a2e8ced0bbbf7853c88720516e1248ef6f721c0b75<br><br>0367c4327b58f4f9b94363e19d297cc8d648620ed2a7208144b8940e4eab4b12</code></p><button class="copy" id="copy" type="button">Copy both</button></div></details>
 <details><summary>Can others see my skins, knives and dances?</summary><div><p>No, only you can. They do show up in your screenshots and recordings.</p></div></details>
-<details><summary>Which Minecraft do I need?</summary><div><p>Java Edition 1.21.11 with Fabric Loader 0.18 or newer, Fabric API and Java 21. On 1.21.1 you can use the older Melon 1.5.0. It doesn't work on Bedrock.</p></div></details>
+<details><summary>Which Minecraft do I need?</summary><div><p>Java Edition 1.21.11 with Fabric Loader 0.18 or newer, Fabric API and Java 21. On 1.21.1 you can use an older Melon. It doesn't work on Bedrock.</p></div></details>
 <details><summary>Does it work on Lunar Client?</summary><div><p>Since 2.2 it's made to run there with Fabric 1.21.11, but we haven't tried it in Lunar itself yet. Tell us in the Discord how it goes.</p></div></details>
 <details><summary>Something broke. What now?</summary><div><p>Tell us in the Discord what you turned on and what happened. If a module hits an error it turns itself off and says so in chat, so send that message too.</p></div></details>
 </div></section>
@@ -201,7 +201,7 @@ const icon=()=>{ $('pause').setAttribute('aria-label',still?'Play the clips':'Pa
 $('pause').onclick=()=>{ still=!still; icon(); all(run); };
 const tv=document.querySelector('.trailer video'); $('watch').onclick=$('play').onclick=()=>tv.play().catch(()=>{});
 tv.onplay=()=>{ tv.controls=true; $('play').hidden=true; if(!still){ still=true; all(run); still=false; } }; tv.onpause=()=>all(run);
-$('copy').onclick=async()=>{ const h=$('hash'); try{ await navigator.clipboard.writeText(h.textContent); $('copy').textContent='Copied'; }catch{ getSelection().selectAllChildren(h); $('copy').textContent='Selected, now copy it'; } };
+$('copy').onclick=async()=>{ const h=$('hash'); try{ await navigator.clipboard.writeText(h.innerText); $('copy').textContent='Copied'; }catch{ getSelection().selectAllChildren(h); $('copy').textContent='Selected, now copy it'; } };
 $('film').append(film('hero-'+color)); mark(); icon(); show(false);
 }
 </script></body></html>
